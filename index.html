@@ -1,476 +1,945 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="glass">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portofolio N. Pasha Malik Alma — Networking, Development, Automation & IT Support">
-  <title>N. Pasha Malik Alma | Portofolio</title>
-  <link rel="icon" href="assets/profile.png" type="image/x-icon">
+  <meta name="description" content="Portofolio N. Pasha Malik Alma — Networking, Web & Infrastructure Development, Automation & IT Support">
+  <title>NPMA — N. Pasha Malik Alma | Portofolio</title>
+  <link rel="icon" href="assets/profile.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;500;600;700&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (function () {
-      var t = localStorage.getItem("portfolio-theme");
-      if (t === "genz" || t === "glass" || t === "brutal" || t === "vapor") {
-        document.documentElement.setAttribute("data-theme", t);
-      }
+      try {
+        var savedTheme = localStorage.getItem("npma-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedLang = localStorage.getItem("npma-lang");
+        if (savedLang === "id" || savedLang === "en") {
+          document.documentElement.setAttribute("lang", savedLang);
+        }
+      } catch (e) {}
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
+  <a class="skip-link" href="#mainContent" data-i18n="a11y.skip">Langsung ke konten utama</a>
 
-  <aside class="theme-switcher" role="group" aria-label="Gaya desain">
-    <span class="theme-switcher-title">Gaya</span>
-    <button type="button" class="theme-btn" data-theme="brutal" aria-pressed="true" title="Neo Brutalism">
-      <span class="theme-btn-icon" aria-hidden="true">▣</span>
-      <span class="theme-btn-label">Brutal</span>
-    </button>
-    <button type="button" class="theme-btn" data-theme="glass" aria-pressed="false" title="Glassmorphic Futuristik">
-      <span class="theme-btn-icon" aria-hidden="true">◇</span>
-      <span class="theme-btn-label">Glass</span>
-    </button>
-    <button type="button" class="theme-btn" data-theme="genz" aria-pressed="false" title="Gen Z — Edgy &amp; Vibrant">
-      <span class="theme-btn-icon" aria-hidden="true">⚡</span>
-      <span class="theme-btn-label">Gen Z</span>
-    </button>
-    <button type="button" class="theme-btn" data-theme="vapor" aria-pressed="false" title="Glitch Art &amp; Vaporwave">
-      <span class="theme-btn-icon" aria-hidden="true">▒</span>
-      <span class="theme-btn-label">Vapor</span>
-    </button>
-  </aside>
+  <canvas id="clickSparkCanvas" class="click-spark-canvas" aria-hidden="true"></canvas>
 
-  <header class="nav-wrap">
-    <nav class="nav brutal-box" aria-label="Navigasi utama">
-      <a href="#hero" class="nav-logo">NPMA</a>
-      <button class="nav-toggle brutal-btn" id="navToggle" aria-label="Buka menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#pengalaman">Pengalaman</a></li>
-        <li><a href="#pendidikan">Pendidikan</a></li>
-        <li><a href="#keahlian">Keahlian</a></li>
-        <li><a href="#proyek">Proyek</a></li>
-        <li><a href="#sertifikasi">Sertifikasi</a></li>
-        <li><a href="#kontak" class="nav-cta brutal-btn brutal-btn--sm">Kontak</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section id="hero" class="hero section">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <span class="badge brutal-box brutal-box--cyan">Bandung, Jawa Barat</span>
-          <h1 class="hero-title">
-            <span class="hero-title-line">N. Pasha</span>
-            <span class="hero-title-line hero-title-line--accent">Malik Alma</span>
-          </h1>
-          <p class="hero-subtitle brutal-box brutal-box--yellow">
-            Networking · Web & Infrastructure Development · Automation<br>
-            <strong>IT Support &amp; Technical Operations</strong>
-          </p>
-          <div class="hero-actions">
-            <a href="#kontak" class="brutal-btn brutal-btn--primary">Hubungi Saya</a>
-            <a href="https://www.linkedin.com/in/npma/" target="_blank" rel="noopener noreferrer" class="brutal-btn brutal-btn--outline">LinkedIn</a>
-          </div>
-          <ul class="hero-contact">
-            <li class="brutal-box brutal-box--pink">
-              <span class="label">Email</span>
-              <a href="mailto:pashamalik9371@gmail.com">pashamalik9371@gmail.com</a>
-            </li>
-            <li class="brutal-box">
-              <span class="label">Telepon</span>
-              <a href="tel:+6288222810681">+62 882-2281-0681</a>
-            </li>
-          </ul>
-        </div>
-        <div class="hero-visual">
-          <div class="photo-frame brutal-box brutal-box--rotate">
-            <img src="assets/profile.png" alt="Foto profil N. Pasha Malik Alma" width="400" height="400">
-            <span class="photo-sticker brutal-box brutal-box--yellow">Belajar Untuk Berkembang!</span>
-          </div>
- 
-        </div>
+  <!-- Sticky 3-Column Public Console Navbar (64px) -->
+  <header class="console-header">
+    <div class="console-header-inner">
+      <div class="nav-brand-col">
+        <a href="#hero" class="brand-link">
+          <span class="font-display brand-wordmark">NPMA</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="font-mono-data brand-sub">portfolio</span>
+          <span class="status-dot status-dot--online" aria-hidden="true"></span>
+        </a>
       </div>
-      <a href="#tentang" class="scroll-hint" aria-label="Scroll ke bawah">
-        <span>↓</span>
-      </a>
-    </section>
 
-    <!-- TENTANG -->
-    <section id="tentang" class="section section--alt" style="scroll-margin-top: -70px;">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="section-num">01</span> Tentang Saya
-        </h2>
-        <div class="about-grid">
-          <div class="about-card brutal-box">
-            <p>
-              Profesional dengan latar belakang <strong>Teknik Komputer dan Jaringan</strong> serta pengalaman di bidang jaringan komputer, administrasi operasional, dan dukungan teknis. Terbiasa menyusun laporan, mengatur arsip digital, melakukan koordinasi tim, serta mendukung operasional dan troubleshooting jaringan.
-            </p>
-            <p>
-              Selain itu, aktif <strong>mengembangkan website</strong>, dan membangun <strong>automation workflow</strong> menggunakan tools seperti n8n untuk mempercepat proses kerja. Memiliki kemampuan komunikasi yang baik, cepat beradaptasi, serta mampu bekerja secara individu maupun tim dalam lingkungan profesional.
-            </p>
-   
-          </div>
-          <div class="about-stats">
-            <div class="stat brutal-box brutal-box--cyan">
-              <span class="stat-num">
-                <script>document.write(new Date().getFullYear() - 2024);</script>+
-              </span>
-              <span class="stat-label">Tahun di Dunia IT</span>
-     
-            </div>
-            <div class="stat brutal-box brutal-box--yellow">
-              <span class="stat-num">ID/EN</span>
-              <span class="stat-label">Bahasa</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <nav class="nav-center" aria-label="Navigasi utama">
+        <ul class="nav-list" id="desktopNavList">
+          <li><a href="#tentang" class="nav-link" data-i18n="nav.about">Tentang</a></li>
+          <li><a href="#pengalaman" class="nav-link" data-i18n="nav.experience">Pengalaman</a></li>
+          <li><a href="#pendidikan" class="nav-link" data-i18n="nav.education">Pendidikan</a></li>
+          <li><a href="#keahlian" class="nav-link" data-i18n="nav.skills">Keahlian</a></li>
+          <li><a href="#proyek" class="nav-link" data-i18n="nav.projects">Proyek</a></li>
+          <li><a href="#kontak" class="nav-link" data-i18n="nav.contact">Kontak</a></li>
+        </ul>
+      </nav>
 
-    <!-- PENGALAMAN -->
-    <section id="pengalaman" class="section"  style="scroll-margin-top: -70px;">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="section-num">02</span> Pengalaman
-        </h2>
-
-        <article class="exp-card brutal-box exp-card--featured">
-          <div class="exp-header">
-            <span class="exp-badge brutal-box brutal-box--yellow">Saat Ini</span>
-            <time datetime="2025-11">Nov 2025 — Sekarang</time>
-          </div>
-          <h3>Engineer On Site</h3>
-          <p class="exp-company">Mile Network · On-site</p>
-          <ul class="exp-list">
-            <li>Melakukan instalasi, konfigurasi, monitoring, dan pemeliharaan perangkat jaringan.</li>
-            <li>Mengkoordinasikan anggota tim teknis dan memastikan pekerjaan sesuai target operasional.</li>
-            <li>Berkoordinasi dengan vendor dan PIC untuk mendukung kelancaran operasional jaringan.</li>
-            <li>Mengelola dokumentasi teknis, inventaris perangkat, arsip digital, dan laporan kerja.</li>
-          </ul>
-          <div class="exp-tags">
-            <span>Network Installation</span>
-            <span>Configuration and Monitoring</span>
-            <span>Network Troubleshooting</span>
-            <span>Workflow Automation</span>
-            <span>Google Workspace</span>
-          </div>
-        </article>
-
-        <article class="exp-card brutal-box">
-          <div class="exp-header">
-            <span class="exp-badge brutal-box brutal-box--cyan">Magang</span>
-            <time datetime="2024-01/2024-03">Jan — Mar 2024</time>
-          </div>
-          <h3>Teknisi Jaringan</h3>
-          <p class="exp-company">Diskominfo Kabupaten Bandung · On-site</p>
-          <ul class="exp-list">
-            <li>Berkontribusi dalam pemeliharaan stabilitas dan troubleshooting jaringan komputer.</li>
-            <li>Mendukung kelancaran kegiatan video conference instansi pemerintah.</li>
-            <li>Membantu pemeliharaan perangkat jaringan dan inventaris aset IT.</li>
-            <li>Menyusun laporan kegiatan dan dokumentasi teknis untuk kebutuhan administrasi.</li>
-          </ul>
-          <div class="exp-tags">
-            <span>Network Troubleshooting</span>
-            <span>Technical Documentation</span>
-            <span>IT Support</span>
-            <span>Google Workspace</span>
-          </div>
-        </article>
-
-        <article class="exp-card brutal-box brutal-box--org">
-          <div class="exp-header">
-            <span class="exp-badge brutal-box brutal-box--pink">Organisasi</span>
-            <time datetime="2023-11/2025-01">Nov 2023 — Jan 2025</time>
-          </div>
-          <h3>Sekretaris</h3>
-          <p class="exp-company">OSIS SMK Pasundan 2 Banjaran</p>
-          <ul class="exp-list">
-            <li>Mengelola administrasi dan dokumentasi kegiatan organisasi.</li>
-            <li>Menyusun jadwal kegiatan dan memastikan pelaksanaannya berjalan lancar.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- PENDIDIKAN -->
-    <section id="pendidikan" class="section section--alt" style="scroll-margin-top: -40px;">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="section-num">03</span> Pendidikan
-        </h2>
-        <article class="edu-card brutal-box">
-          <div class="edu-icon brutal-box brutal-box--yellow" aria-hidden="true">🎓</div>
-          <div class="edu-body">
-            <h3>SMK Pasundan 2 Banjaran</h3>
-            <p class="edu-major">Teknik Komputer dan Jaringan</p>
-            <time datetime="2022-07/2025-05">Juli 2022 — Mei 2025</time>
-            <p class="edu-desc">
-              Mempelajari jaringan komputer, administrasi sistem, pemeliharaan hardware,
-              dan troubleshooting teknis sambil aktif dalam kegiatan organisasi dan operasional.
-            </p>
-            <span class="edu-extra brutal-box brutal-box--cyan">Sekretaris OSIS</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- KEAHLIAN -->
-    <section id="keahlian" class="section"  style="scroll-margin-top: -70px;">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="section-num">04</span> Keahlian
-        </h2>
-        <div class="skills-grid skills-grid--4">
-          <div class="skill-group brutal-box">
-            <h3>Jaringan &amp; Sistem</h3>
-            <ul class="skill-tags">
-              <li>Instalasi &amp; Konfigurasi Jaringan</li>
-              <li>Network Troubleshooting</li>
-              <li>Router &amp; VLAN Configuration</li>
-              <li>Monitoring Perangkat</li>
-              <li>Administrasi Sistem</li>
-            </ul>
-          </div>
-          <div class="skill-group brutal-box brutal-box--cyan">
-            <h3>Web & Infrastructure Development</h3>
-            <ul class="skill-tags">
-              <li>HTML, CSS, JavaScript</li>
-              <li>Supabase | SQL </li>
-              <li>Tailwind CSS</li>
-              <li>Git &amp; Deployment Dasar</li>
-              <li>Proxmox | VPS | Hosting</li>
-            </ul>
-          </div>
-          <div class="skill-group brutal-box brutal-box--yellow">
-            <h3>Automation &amp; Tools</h3>
-            <ul class="skill-tags">
-              <li>n8n Workflow Automation</li>
-              <li>Integrasi API &amp; Webhook</li>
-              <li>Otomasi Proses Kerja</li>
-              <li>Microsoft Office</li>
-              <li>Google Workspace</li>
-            </ul>
-          </div>
-          <div class="skill-group brutal-box brutal-box--pink">
-            <h3>Soft Skills</h3>
-            <ul class="skill-tags">
-              <li>Komunikasi</li>
-              <li>Kerja Tim</li>
-              <li>Koordinasi Lapangan</li>
-              <li>Dokumentasi Teknis</li>
-              <li>Adaptabilitas Tinggi</li>
-            </ul>
-          </div>
+      <div class="nav-controls-col">
+        <div class="lang-switch z-input" role="group" aria-label="Pilihan bahasa" id="langToggle">
+          <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
 
-        <div class="lang-row">
-          <h3 class="lang-title">Bahasa</h3>
-          <div class="lang-cards">
-            <div class="lang-card brutal-box">
-              <span class="lang-name">Indonesia</span>
-              <div class="lang-bar"><span style="width: 100%"></span></div>
-              <span class="lang-level">Fasih / Native</span>
-            </div>
-            <div class="lang-card brutal-box brutal-box--yellow">
-              <span class="lang-name">Inggris</span>
-              <div class="lang-bar"><span style="width: 55%"></span></div>
-              <span class="lang-level">Terbatas (Kerja)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        <button type="button" class="z-btn-secondary theme-toggle-btn" id="themeToggle" aria-label="Ganti tema Dark atau Light">
+          <svg class="icon-16 icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon-16 icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="font-display theme-label" id="themeLabel">Dark</span>
+        </button>
 
-    <!-- PROYEK -->
-    <section id="proyek" class="section section--alt" style="scroll-margin-top: -70px;">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="section-num">05</span> Proyek Terbaru
-        </h2>
-        <div class="project-grid"> 
-          <article class="project-card brutal-box project-card--bg" style="--project-img: url('assets/projects/nocr.png')">
-            <div class="project-card-body">
-              <span class="project-tag">NOCR</span>
-              <div class="project-stack">
-                <span>Next.js</span><span>Mikrotik API</span><span>JavaScript</span><span>PL/pgSQL</span><span>TailwindCSS</span>
-              </div>
-              <div class="project-links">
-                <a href="https://nocr.npma.my.id/" target="_blank" rel="noopener noreferrer" class="brutal-btn brutal-btn--sm">Live Web</a>
-                <button type="button" class="brutal-btn brutal-btn--sm project-preview-btn" data-img="assets/projects/nocr.png" data-title="NOCR">Lihat Gambar</button>
-              </div>
-            </div>
-          </article>
-          <article class="project-card brutal-box project-card--bg" style="--project-img: url('assets/projects/anyapi.png')">
-            <div class="project-card-body">
-              <span class="project-tag">AnyAPI</span>
-              <div class="project-stack">
-                <span>Express.js</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>PL/pgSQL</span>
-              </div>
-              <div class="project-links">
-                <a href="https://anyapi.arnisekai.my.id/" target="_blank" rel="noopener noreferrer" class="brutal-btn brutal-btn--sm">Live Web</a>
-                <button type="button" class="brutal-btn brutal-btn--sm project-preview-btn" data-img="assets/projects/anyapi.png" data-title="AnyAPI">Lihat Gambar</button>
-              </div>
-            </div>
-          </article>
-          <article class="project-card brutal-box project-card--bg" style="--project-img: url('assets/projects/arnisekai.png')">
-            <div class="project-card-body">
-              <span class="project-tag">Arnisekai</span>
-              <div class="project-stack">
-                <span>Next.js</span><span>JavaScript</span><span>PL/pgSQL</span><span>TailwindCSS</span>
-              </div>
-              <div class="project-links">
-                <a href="https://arnisekai.my.id/" target="_blank" rel="noopener noreferrer" class="brutal-btn brutal-btn--sm">Live Web</a>
-              
-                <button type="button" class="brutal-btn brutal-btn--sm project-preview-btn" data-img="assets/projects/arnisekai.png" data-title="Arnisekai">Lihat Gambar</button>
-              </div>
-            </div>
-          </article>
-          <article class="project-card brutal-box project-card--bg" style="--project-img: url('assets/projects/simoner.png')">
-            <div class="project-card-body">
-              <span class="project-tag">SiMoner</span>
-              <div class="project-stack">
-                <span>Next.js</span><span>Mikrotik API</span><span>JavaScript</span><span>TailwindCSS</span>
-              </div>
-              <div class="project-links">
-                <button type="button" class="brutal-btn brutal-btn--sm project-preview-btn" data-img="assets/projects/simoner.png" data-title="SiMoner">Lihat Gambar</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card brutal-box project-card--bg" style="--project-img: url('assets/projects/n8n-orbit.png')">
-            <div class="project-card-body">
-              <span class="project-tag">Automation · n8n</span>
-              <div class="project-stack">
-                <span>n8n</span><span>Telegram</span><span>Google Sheets</span><span>Browserless</span><span>WhatsApp API</span>
-              </div>
-              <div class="project-links">
-                <button type="button" class="brutal-btn brutal-btn--sm project-preview-btn" data-img="assets/projects/n8n-orbit.png" data-title="Monitor Bot — n8n Workflow">Lihat Gambar</button>
-              </div>
-            </div>
-          </article>
-          <article class="project-card brutal-box project-card--bg" style="--project-img: url('assets/projects/proxmox.png')">
-            <div class="project-card-body">
-              <span class="project-tag">Selft-Hosted Infrastruktur · Proxmox</span>
-              <div class="project-stack">
-                <span>Proxmox VE</span>
-                <span>Cloudflare</span>
-                <span>Tailscale</span>
-                <span>Linux Server</span>
-                <span>Windows Server</span>
-              </div>  
-              <div class="project-links">
-                <button type="button" class="brutal-btn brutal-btn--sm project-preview-btn" data-img="assets/projects/proxmox.png" data-title="Proxmox Infrastruktur">Lihat Gambar</button>
-              </div>
-            </div>
-          </article>
-          
-        </div>
-      </div>
-    </section>
-
-    <!-- SERTIFIKASI -->
-    <section id="sertifikasi" class="section" style="scroll-margin-top: -70px;">
-      <div class="container">
-        <h2 class="section-title">
-          <span class="section-num">06</span> Sertifikasi Terbaru
-        </h2>
-        <div class="cert-grid">
-          <article class="cert-card brutal-box cert-card--bg" style="--cert-img: url('assets/certs/cert-kompetensi-cgi.png')">
-            <div class="cert-card-inner">
-              <span class="cert-date">Apr 2025</span>
-              <h3>Kompetensi Keahlian TKJ</h3>
-              <p>PT. Cakrawala Global Informatika</p>
-              <button type="button" class="cert-detail-btn brutal-btn brutal-btn--sm" data-cert="assets/certs/cert-kompetensi-cgi.png" data-cert-back="assets/certs/cert-kompetensi-cgi-detail.png" data-title="Kompetensi Keahlian TKJ">Detail</button>
-            </div>
-          </article>
-          <article class="cert-card brutal-box cert-card--bg" style="--cert-img: url('assets/certs/cert-itnsa.png')">
-            <div class="cert-card-inner">
-              <span class="cert-date">Okt 2024</span>
-              <h3>IT Network System Administration</h3>
-              <p>Kementerian Ketenagakerjaan RI</p>
-              <button type="button" class="cert-detail-btn brutal-btn brutal-btn--sm" data-cert="assets/certs/cert-itnsa.png" data-title="IT Network System Administration">Detail</button>
-            </div>
-          </article>
-          <article class="cert-card brutal-box cert-card--bg" style="--cert-img: url('assets/certs/cert-pkl.png')">
-            <div class="cert-card-inner">
-              <span class="cert-date">Mei 2024</span>
-              <h3>Praktik Kerja Lapangan</h3>
-              <p>Diskominfo Kabupaten Bandung</p>
-              <button type="button" class="cert-detail-btn brutal-btn brutal-btn--sm" data-cert="assets/certs/cert-pkl.png" data-title="Praktik Kerja Lapangan">Detail</button>
-            </div>
-          </article>
-          <article class="cert-card brutal-box cert-card--bg" style="--cert-img: url('assets/certs/cert-malaysia.png')">
-            <div class="cert-card-inner">
-              <span class="cert-date">Agu 2024</span>
-              <h3>Kolaborasi Indonesia–Malaysia</h3>
-              <p>Kolej Vokasional Tanjung Puteri</p>
-              <button type="button" class="cert-detail-btn brutal-btn brutal-btn--sm" data-cert="assets/certs/cert-malaysia.png" data-title="Kolaborasi Indonesia–Malaysia">Detail</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <div class="cert-lightbox" id="certLightbox" hidden aria-hidden="true">
-      <div class="cert-lightbox-backdrop" data-close></div>
-      <div class="cert-lightbox-panel brutal-box" role="dialog" aria-modal="true" aria-labelledby="certLightboxTitle">
-        <button type="button" class="cert-lightbox-close brutal-btn" id="certLightboxClose" aria-label="Tutup">✕</button>
-        <h3 id="certLightboxTitle" class="cert-lightbox-title"></h3>
-        <div class="cert-lightbox-tabs" id="certLightboxTabs" hidden>
-          <button type="button" class="brutal-btn brutal-btn--sm cert-lb-tab is-active" data-side="front">Depan</button>
-          <button type="button" class="brutal-btn brutal-btn--sm cert-lb-tab" data-side="back">Belakang</button>
-        </div>
-        <div class="cert-lightbox-img-wrap">
-          <img src="" alt="" id="certLightboxImg">
-        </div>
+        <button type="button" class="z-btn-secondary nav-toggle-btn" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- KONTAK -->
-    <section id="kontak" class="section section--contact" style="scroll-margin-top: -70px;">
-      <div class="container">
-        <h2 class="section-title section-title--light">
-          <span class="section-num">07</span> Mari Terhubung
-        </h2>
-        <p class="contact-lead">
-          Tertarik berkolaborasi atau butuh dukungan teknis? Kirim pesan — saya siap membantu.
-        </p>
-        <div class="contact-grid">
-          <a href="mailto:pashamalik9371@gmail.com" class="contact-card brutal-box brutal-box--yellow">
-            <span class="contact-icon">✉</span>
-            <span class="contact-label">Email</span>
-            <span class="contact-value">pashamalik9371@gmail.com</span>
-          </a>
-          <a href="tel:+6288222810681" class="contact-card brutal-box brutal-box--cyan">
-            <span class="contact-icon">📞</span>
-            <span class="contact-label">Telepon</span>
-            <span class="contact-value">+62 882-2281-0681</span>
-          </a>
-          <a href="https://www.linkedin.com/in/npma/" target="_blank" rel="noopener noreferrer" class="contact-card brutal-box brutal-box--pink">
-            <span class="contact-icon">in</span>
-            <span class="contact-label">LinkedIn</span>
-            <span class="contact-value">linkedin.com/in/npma</span>
-          </a>
+    <div class="nav-clock-wrap" aria-label="Waktu saat ini (WIB)">
+      <time id="navClock" class="font-mono-data nav-clock-badge">--:--:--</time>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer z-card" id="mobileNavDrawer" hidden>
+      <nav aria-label="Navigasi seluler">
+        <ul class="mobile-nav-list">
+          <li><a href="#tentang" class="mobile-nav-link" data-i18n="nav.about">Tentang</a></li>
+          <li><a href="#pengalaman" class="mobile-nav-link" data-i18n="nav.experience">Pengalaman</a></li>
+          <li><a href="#pendidikan" class="mobile-nav-link" data-i18n="nav.education">Pendidikan</a></li>
+          <li><a href="#keahlian" class="mobile-nav-link" data-i18n="nav.skills">Keahlian</a></li>
+          <li><a href="#proyek" class="mobile-nav-link" data-i18n="nav.projects">Proyek</a></li>
+          <li><a href="#kontak" class="mobile-nav-link" data-i18n="nav.contact">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- 1. HERO INTERACTIVE CONSOLE (7 / 5 Asymmetric Split + DotField) -->
+    <section id="hero" class="hero-section">
+      <canvas id="dotFieldCanvas" class="dot-field-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-container">
+        <div class="bento-grid bento-7-5 hero-grid">
+          <div class="hero-main col-span-7">
+            <div class="hero-status-bar">
+              <span class="status-pill status-pill--online">
+                <span class="status-dot status-dot--online" aria-hidden="true"></span>
+                <span data-i18n="hero.status">Aktif · Engineer On Site @ Mile Network</span>
+              </span>
+              <span class="font-mono-data hero-location">Bandung, Jawa Barat</span>
+            </div>
+
+            <h1 class="hero-title">N. Pasha Malik Alma</h1>
+
+            <p class="hero-role" data-i18n="hero.role">
+              Networking · Web &amp; Infrastructure Development · Automation — IT Support &amp; Technical Operations
+            </p>
+
+            <p class="hero-lead" data-i18n="hero.lead">
+              Membangun infrastruktur jaringan yang stabil, aplikasi web operasional berbasis SQL &amp; API, serta alur otomasi n8n untuk mempercepat kerja tim teknis.
+            </p>
+
+            <div class="hero-actions">
+              <div class="electric-wrap" id="electricWrap">
+                <canvas id="electricCanvas" class="electric-canvas" aria-hidden="true"></canvas>
+                <a href="#proyek" class="z-btn-primary hero-primary-cta">
+                  <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  </svg>
+                  <span data-i18n="hero.ctaProjects">Jelajahi Proyek</span>
+                </a>
+              </div>
+
+              <a href="#kontak" class="z-btn-secondary" data-i18n="hero.ctaContact">Hubungi Saya</a>
+
+              <a href="https://www.linkedin.com/in/npma/" target="_blank" rel="noopener noreferrer" class="z-btn-secondary">
+                <span>LinkedIn</span>
+                <svg class="icon-14 z-arrow-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="z-card hero-endpoints">
+              <div class="endpoint-item">
+                <span class="endpoint-label" data-i18n="label.email">Email</span>
+                <div class="endpoint-value-row">
+                  <a href="mailto:pashamalik9371@gmail.com" class="font-mono-data endpoint-link">pashamalik9371@gmail.com</a>
+                  <button type="button" class="icon-copy-btn" data-copy="pashamalik9371@gmail.com" data-copy-label="Email" aria-label="Salin alamat email">
+                    <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="endpoint-divider" aria-hidden="true"></div>
+
+              <div class="endpoint-item">
+                <span class="endpoint-label" data-i18n="label.phone">Telepon</span>
+                <div class="endpoint-value-row">
+                  <a href="tel:+6288222810681" class="font-mono-data endpoint-link">+62 882-2281-0681</a>
+                  <button type="button" class="icon-copy-btn" data-copy="+6288222810681" data-copy-label="Nomor telepon" aria-label="Salin nomor telepon">
+                    <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operator Identity Console Card -->
+          <aside class="z-card hero-console-card col-span-5" aria-label="Identitas Operator">
+            <div class="console-card-bar">
+              <span class="console-bar-title">
+                <span class="status-dot status-dot--online" aria-hidden="true"></span>
+                <span class="font-mono-data">operator.profile</span>
+              </span>
+              <span class="font-mono-data console-clock" id="liveClock">WIB --:--:--</span>
+            </div>
+
+            <div class="operator-body">
+              <div class="operator-identity-row">
+                <div class="operator-avatar-frame">
+                  <img src="assets/profile.png" alt="Foto profil N. Pasha Malik Alma" width="400" height="400" class="operator-avatar">
+                </div>
+                <div class="operator-identity-meta">
+                  <p class="operator-name">N. Pasha Malik Alma</p>
+                  <p class="operator-handle font-mono-data">@npma · Bandung, ID</p>
+                  <span class="status-pill status-pill--online" data-i18n="hero.available">Terbuka untuk Kolaborasi</span>
+                </div>
+              </div>
+
+              <dl class="telemetry-table">
+                <div class="telemetry-row">
+                  <dt data-i18n="telemetry.roleLabel">Peran</dt>
+                  <dd class="font-mono-data">Engineer On Site</dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt data-i18n="telemetry.orgLabel">Instansi</dt>
+                  <dd class="font-mono-data">Mile Network</dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt data-i18n="telemetry.focusLabel">Domain</dt>
+                  <dd class="font-mono-data">Net · Web · Automations · Devops · Infra</dd>
+                </div>
+                <div class="telemetry-row">
+                  <dt data-i18n="telemetry.eduLabel">Latar</dt>
+                  <dd class="font-mono-data">TKJ · SMK Pasundan 2</dd>
+                </div>
+              </dl>
+
+              <div class="z-input operator-quote-box">
+                <span class="font-mono-data operator-quote-prefix">&gt;</span>
+                <span data-i18n="hero.quote">Belajar Untuk Berkembang!</span>
+              </div>
+            </div>
+          </aside>
         </div>
-        <button type="button" class="brutal-btn brutal-btn--primary" id="copyEmail">
-          Salin Email
-        </button>
+      </div>
+    </section>
+
+    <!-- 2. TENTANG & FOKUS OPERASIONAL (8 / 4 Asymmetric Split) -->
+    <section id="tentang" class="console-section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-heading">
+            <svg class="icon-16 section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20a8 8 0 0 1 16 0"/>
+            </svg>
+            <span data-i18n="about.title">Tentang Saya</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="about.subtitle">Latar belakang teknis, koordinasi operasional, dan otomasi alur kerja.</p>
+        </div>
+
+        <div class="bento-grid bento-8-4">
+          <div class="z-card about-panel col-span-8">
+            <div class="about-prose">
+              <p data-i18n="about.p1">
+                Profesional dengan latar belakang <strong>Teknik Komputer dan Jaringan</strong> serta pengalaman di bidang jaringan komputer, administrasi operasional, dan dukungan teknis. Terbiasa menyusun laporan, mengatur arsip digital, melakukan koordinasi tim, serta mendukung operasional dan troubleshooting jaringan.
+              </p>
+              <p data-i18n="about.p2">
+                Selain itu, aktif <strong>mengembangkan website</strong>, dan membangun <strong>automation workflow</strong> menggunakan tools seperti n8n untuk mempercepat proses kerja. Memiliki kemampuan komunikasi yang baik, cepat beradaptasi, serta mampu bekerja secara individu maupun tim dalam lingkungan profesional.
+              </p>
+            </div>
+
+            <div class="focus-matrix">
+              <div class="focus-cell">
+                <h3 class="focus-cell-title">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="7" rx="1"/>
+                    <rect x="2" y="14" width="20" height="7" rx="1"/>
+                    <path d="M6 6.5h.01M6 17.5h.01"/>
+                  </svg>
+                  <span data-i18n="about.f1Title">Infrastruktur Jaringan</span>
+                </h3>
+                <p class="focus-cell-desc" data-i18n="about.f1Desc">Instalasi, VLAN, Mikrotik API, monitoring perangkat, dan pemeliharaan lapangan.</p>
+              </div>
+
+              <div class="focus-cell">
+                <h3 class="focus-cell-title">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  <span data-i18n="about.f2Title">Web &amp; Basis Data</span>
+                </h3>
+                <p class="focus-cell-desc" data-i18n="about.f2Desc">Next.js, Express.js, Tailwind CSS, Supabase, dan kueri PL/pgSQL untuk aplikasi internal maupun publik.</p>
+              </div>
+
+              <div class="focus-cell">
+                <h3 class="focus-cell-title">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                  </svg>
+                  <span data-i18n="about.f3Title">Workflow Automation</span>
+                </h3>
+                <p class="focus-cell-desc" data-i18n="about.f3Desc">Otomasi n8n terhubung ke Telegram, WhatsApp API, Google Sheets, dan Webhook.</p>
+              </div>
+
+              <div class="focus-cell">
+                <h3 class="focus-cell-title">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
+                  </svg>
+                  <span data-i18n="about.f4Title">Operasional &amp; Arsip</span>
+                </h3>
+                <p class="focus-cell-desc" data-i18n="about.f4Desc">Koordinasi vendor &amp; tim teknis, inventaris perangkat, dan dokumentasi terstruktur.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-stack col-span-4">
+            <div class="z-card kpi-card">
+              <div class="kpi-main">
+                <span class="kpi-label" data-i18n="about.kpi1Label">Pengalaman di Dunia IT</span>
+                <span class="kpi-value font-mono-data" id="expYearsMetric">2+</span>
+                <span class="kpi-meta font-mono-data" data-i18n="about.kpi1Meta">Sejak 2024 · Jaringan &amp; Web</span>
+              </div>
+              <svg class="kpi-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </div>
+
+            <div class="z-card kpi-card">
+              <div class="kpi-main">
+                <span class="kpi-label" data-i18n="about.kpi2Label">Sistem &amp; Proyek Terbangun</span>
+                <span class="kpi-value font-mono-data">7</span>
+                <span class="kpi-meta font-mono-data">Web · API · n8n · Proxmox</span>
+              </div>
+              <svg class="kpi-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </div>
+
+            <div class="z-card kpi-card">
+              <div class="kpi-main">
+                <span class="kpi-label" data-i18n="about.kpi3Label">Komunikasi &amp; Dokumentasi</span>
+                <span class="kpi-value font-mono-data">ID / EN</span>
+                <span class="kpi-meta font-mono-data" data-i18n="about.kpi3Meta">Indonesia Native · English Working</span>
+              </div>
+              <svg class="kpi-emblem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PENGALAMAN OPERASIONAL (9 / 3 Filterable Log + Summary Sidebar) -->
+    <section id="pengalaman" class="console-section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-heading">
+            <svg class="icon-16 section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="2"/>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+            <span data-i18n="exp.title">Pengalaman</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="exp.subtitle">Rekam jejak lapangan, instansi pemerintah, dan kepemimpinan organisasi.</p>
+        </div>
+
+        <div class="bento-grid bento-9-3">
+          <div class="exp-log-col col-span-9">
+            <div class="filter-toolbar">
+              <div class="search-field-wrap">
+                <svg class="icon-14 search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="search" id="expSearchInput" class="z-input search-input" placeholder="Cari peran, instansi, atau keahlian..." aria-label="Cari pengalaman">
+              </div>
+
+              <div class="segmented-group" role="group" aria-label="Filter kategori pengalaman" id="expFilterGroup">
+                <button type="button" class="seg-btn is-active" data-exp-filter="all" data-i18n="filter.all">Semua</button>
+                <button type="button" class="seg-btn" data-exp-filter="profesional" data-i18n="filter.pro">Profesional</button>
+                <button type="button" class="seg-btn" data-exp-filter="organisasi" data-i18n="filter.org">Organisasi</button>
+              </div>
+            </div>
+
+            <div class="exp-list-stack" id="expListStack">
+              <article class="z-card exp-entry" data-exp-category="profesional" data-exp-text="engineer on site mile network instalasi konfigurasi monitoring pemeliharaan jaringan vendor pic dokumentasi teknis inventaris arsip digital workflow automation google workspace">
+                <div class="exp-entry-head">
+                  <div class="exp-title-group">
+                    <h3 class="exp-role">Engineer On Site</h3>
+                    <p class="exp-company">Mile Network · On-site</p>
+                  </div>
+                  <div class="exp-meta-group">
+                    <span class="status-pill status-pill--online" data-i18n="exp.badgeCurrent">Saat Ini</span>
+                    <time class="font-mono-data exp-period" datetime="2025-11" data-i18n="exp.period1">Nov 2025 — Sekarang</time>
+                  </div>
+                </div>
+
+                <ul class="tree-list">
+                  <li data-i18n="exp.e1b1">Melakukan instalasi, konfigurasi, monitoring, dan pemeliharaan perangkat jaringan.</li>
+                  <li data-i18n="exp.e1b2">Mengkoordinasikan anggota tim teknis dan memastikan pekerjaan sesuai target operasional.</li>
+                  <li data-i18n="exp.e1b3">Berkoordinasi dengan vendor dan PIC untuk mendukung kelancaran operasional jaringan.</li>
+                  <li data-i18n="exp.e1b4">Mengelola dokumentasi teknis, inventaris perangkat, arsip digital, dan laporan kerja.</li>
+                </ul>
+
+                <div class="chip-row">
+                  <span class="mono-chip font-mono-data">Network Installation</span>
+                  <span class="mono-chip font-mono-data">Configuration and Monitoring</span>
+                  <span class="mono-chip font-mono-data">Network Troubleshooting</span>
+                  <span class="mono-chip font-mono-data">Workflow Automation</span>
+                  <span class="mono-chip font-mono-data">Google Workspace</span>
+                </div>
+              </article>
+
+              <article class="z-card exp-entry" data-exp-category="profesional" data-exp-text="teknisi jaringan diskominfo kabupaten bandung magang stabilitas troubleshooting jaringan video conference instansi pemerintah inventaris aset it laporan kegiatan dokumentasi teknis google workspace">
+                <div class="exp-entry-head">
+                  <div class="exp-title-group">
+                    <h3 class="exp-role" data-i18n="exp.role2">Teknisi Jaringan</h3>
+                    <p class="exp-company" data-i18n="exp.company2">Diskominfo Kabupaten Bandung · On-site</p>
+                  </div>
+                  <div class="exp-meta-group">
+                    <span class="status-pill status-pill--neutral" data-i18n="exp.badgeIntern">Magang</span>
+                    <time class="font-mono-data exp-period" datetime="2024-01/2024-03">Jan — Mar 2024</time>
+                  </div>
+                </div>
+
+                <ul class="tree-list">
+                  <li data-i18n="exp.e2b1">Berkontribusi dalam pemeliharaan stabilitas dan troubleshooting jaringan komputer.</li>
+                  <li data-i18n="exp.e2b2">Mendukung kelancaran kegiatan video conference instansi pemerintah.</li>
+                  <li data-i18n="exp.e2b3">Membantu pemeliharaan perangkat jaringan dan inventaris aset IT.</li>
+                  <li data-i18n="exp.e2b4">Menyusun laporan kegiatan dan dokumentasi teknis untuk kebutuhan administrasi.</li>
+                </ul>
+
+                <div class="chip-row">
+                  <span class="mono-chip font-mono-data">Network Troubleshooting</span>
+                  <span class="mono-chip font-mono-data">Technical Documentation</span>
+                  <span class="mono-chip font-mono-data">IT Support</span>
+                  <span class="mono-chip font-mono-data">Google Workspace</span>
+                </div>
+              </article>
+
+              <article class="z-card exp-entry" data-exp-category="organisasi" data-exp-text="sekretaris osis smk pasundan 2 banjaran organisasi administrasi dokumentasi kegiatan jadwal">
+                <div class="exp-entry-head">
+                  <div class="exp-title-group">
+                    <h3 class="exp-role" data-i18n="exp.role3">Sekretaris</h3>
+                    <p class="exp-company">OSIS SMK Pasundan 2 Banjaran</p>
+                  </div>
+                  <div class="exp-meta-group">
+                    <span class="status-pill status-pill--vip" data-i18n="exp.badgeOrg">Organisasi</span>
+                    <time class="font-mono-data exp-period" datetime="2023-11/2025-01">Nov 2023 — Jan 2025</time>
+                  </div>
+                </div>
+
+                <ul class="tree-list">
+                  <li data-i18n="exp.e3b1">Mengelola administrasi dan dokumentasi kegiatan organisasi.</li>
+                  <li data-i18n="exp.e3b2">Menyusun jadwal kegiatan dan memastikan pelaksanaannya berjalan lancar.</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="z-card empty-state" id="expEmptyState" hidden>
+              <p data-i18n="exp.empty">Tidak ada pengalaman yang cocok dengan kata kunci atau filter tersebut.</p>
+            </div>
+          </div>
+
+          <aside class="z-card exp-summary-panel col-span-3" aria-label="Ringkasan Operasional">
+            <div class="panel-head">
+              <h3 class="panel-heading panel-heading--compact">
+                <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <span data-i18n="exp.summaryTitle">Status Operasional</span>
+              </h3>
+            </div>
+
+            <div class="z-input summary-status-box">
+              <span class="status-dot status-dot--online" aria-hidden="true"></span>
+              <div>
+                <p class="summary-status-name">Mile Network</p>
+                <p class="summary-status-role font-mono-data">Engineer On Site</p>
+              </div>
+            </div>
+
+            <div class="summary-block">
+              <p class="summary-block-title" data-i18n="exp.coreScope">Fokus Lapangan</p>
+              <ul class="summary-bullet-list">
+                <li data-i18n="exp.scope1">Instalasi &amp; Monitoring</li>
+                <li data-i18n="exp.scope2">Koordinasi Vendor &amp; PIC</li>
+                <li data-i18n="exp.scope3">Dokumentasi &amp; Inventaris IT</li>
+              </ul>
+            </div>
+
+            <div class="summary-links">
+              <a href="#pendidikan" class="z-btn-secondary summary-link-btn">
+                <span data-i18n="nav.education">Pendidikan</span>
+                <svg class="icon-14 z-arrow-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#proyek" class="z-btn-secondary summary-link-btn">
+                <span data-i18n="nav.projects">Proyek</span>
+                <svg class="icon-14 z-arrow-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PENDIDIKAN (4 / 8 Console Credential Split) -->
+    <section id="pendidikan" class="console-section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-heading">
+            <svg class="icon-16 section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            <span data-i18n="edu.title">Pendidikan</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="edu.subtitle">Fondasi akademik teknik komputer, jaringan, dan administrasi.</p>
+        </div>
+
+        <article class="z-card edu-split-card">
+          <div class="edu-split-left">
+            <time class="font-mono-data edu-period" datetime="2022-07/2025-05" data-i18n="edu.period">Juli 2022 — Mei 2025</time>
+            <h3 class="edu-school">SMK Pasundan 2 Banjaran</h3>
+            <p class="edu-major" data-i18n="edu.major">Teknik Komputer dan Jaringan</p>
+            <span class="status-pill status-pill--online" data-i18n="edu.extra">Sekretaris OSIS</span>
+          </div>
+
+          <div class="edu-split-right">
+            <p class="edu-desc" data-i18n="edu.desc">
+              Mempelajari jaringan komputer, administrasi sistem, pemeliharaan hardware, dan troubleshooting teknis sambil aktif dalam kegiatan organisasi dan operasional.
+            </p>
+            <div class="chip-row">
+              <span class="mono-chip font-mono-data" data-i18n="edu.c1">Jaringan Komputer</span>
+              <span class="mono-chip font-mono-data" data-i18n="edu.c2">Administrasi Sistem</span>
+              <span class="mono-chip font-mono-data" data-i18n="edu.c3">Pemeliharaan Hardware</span>
+              <span class="mono-chip font-mono-data" data-i18n="edu.c4">Troubleshooting Teknis</span>
+              <span class="mono-chip font-mono-data" data-i18n="edu.c5">Kepemimpinan Organisasi</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. KEAHLIAN & BAHASA (7 / 5 Split + Horizontal Soft-Skills Strip) -->
+    <section id="keahlian" class="console-section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-heading">
+            <svg class="icon-16 section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+            <span data-i18n="skills.title">Keahlian</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">Matriks kompetensi teknis, infrastruktur, otomasi, dan bahasa.</p>
+        </div>
+
+        <div class="bento-grid bento-7-5 skills-top-grid">
+          <div class="z-card skills-dual-panel col-span-7">
+            <div class="skill-col">
+              <div class="panel-head">
+                <h3 class="panel-heading panel-heading--compact">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="8" rx="2"/>
+                    <rect x="2" y="14" width="20" height="8" rx="2"/>
+                    <line x1="6" y1="6" x2="6.01" y2="6"/>
+                    <line x1="6" y1="18" x2="6.01" y2="18"/>
+                  </svg>
+                  <span data-i18n="skills.g1Title">Jaringan &amp; Sistem</span>
+                </h3>
+              </div>
+              <ul class="tree-list">
+                <li data-i18n="skills.g1i1">Instalasi &amp; Konfigurasi Jaringan</li>
+                <li data-i18n="skills.g1i2">Network Troubleshooting &amp; Analisis Trafik</li>
+                <li data-i18n="skills.g1i3">Router, Switch &amp; Konfigurasi VLAN</li>
+                <li data-i18n="skills.g1i4">MikroTik RouterOS &amp; Integrasi MikroTik API</li>
+                <li data-i18n="skills.g1i5">Monitoring Jaringan &amp; Perangkat</li>
+                <li data-i18n="skills.g1i6">Administrasi Linux &amp; Windows Server</li>
+                <li data-i18n="skills.g1i7">Mesh VPN &amp; Tunneling (Tailscale, Cloudflare)</li>
+                <li data-i18n="skills.g1i8">Manajemen Inventaris &amp; Pemeliharaan Perangkat</li>
+              </ul>
+              <div class="skill-col-footer">
+                <div class="chip-row">
+                  <span class="mono-chip font-mono-data">MikroTik</span>
+                  <span class="mono-chip font-mono-data">VLAN</span>
+                  <span class="mono-chip font-mono-data">TCP/IP</span>
+                  <span class="mono-chip font-mono-data">Tailscale</span>
+                  <span class="mono-chip font-mono-data">Linux Server</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-col">
+              <div class="panel-head">
+                <h3 class="panel-heading panel-heading--compact">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  <span data-i18n="skills.g2Title">Web &amp; Infrastructure Development</span>
+                </h3>
+              </div>
+              <ul class="tree-list">
+                <li data-i18n="skills.g2i1">HTML, CSS, JavaScript &amp; TypeScript</li>
+                <li data-i18n="skills.g2i2">React, Next.js &amp; Express.js</li>
+                <li data-i18n="skills.g2i3">Tailwind CSS &amp; Desain UI Responsif</li>
+                <li data-i18n="skills.g2i4">PostgreSQL, PL/pgSQL &amp; Supabase</li>
+                <li data-i18n="skills.g2i5">REST API Design &amp; Integrasi Layanan</li>
+                <li data-i18n="skills.g2i6">Docker, Containerization &amp; Reverse Proxy</li>
+                <li data-i18n="skills.g2i7">Git, CI/CD &amp; Deployment Produksi</li>
+                <li data-i18n="skills.g2i8">Proxmox VE, Virtualisasi, VPS &amp; Self-Hosting</li>
+              </ul>
+              <div class="skill-col-footer">
+                <div class="chip-row">
+                  <span class="mono-chip font-mono-data">TypeScript</span>
+                  <span class="mono-chip font-mono-data">Next.js</span>
+                  <span class="mono-chip font-mono-data">PL/pgSQL</span>
+                  <span class="mono-chip font-mono-data">Docker</span>
+                  <span class="mono-chip font-mono-data">Proxmox VE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-right-stack col-span-5">
+            <div class="z-card skills-single-panel">
+              <div class="panel-head">
+                <h3 class="panel-heading panel-heading--compact">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+                  </svg>
+                  <span data-i18n="skills.g3Title">Automation &amp; Tools</span>
+                </h3>
+              </div>
+              <ul class="tree-list">
+                <li>n8n Workflow Automation</li>
+                <li data-i18n="skills.g3i2">Integrasi API &amp; Webhook</li>
+                <li data-i18n="skills.g3i3">Otomasi Proses Kerja</li>
+                <li>Microsoft Office</li>
+                <li>Google Workspace</li>
+              </ul>
+            </div>
+
+            <div class="z-card skills-single-panel">
+              <div class="panel-head">
+                <h3 class="panel-heading panel-heading--compact">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                  </svg>
+                  <span data-i18n="skills.langTitle">Bahasa</span>
+                </h3>
+              </div>
+
+              <div class="lang-meters">
+                <div class="lang-meter-row">
+                  <div class="lang-meter-meta">
+                    <span class="lang-name" data-i18n="skills.langId">Indonesia</span>
+                    <span class="font-mono-data lang-level" data-i18n="skills.langIdLevel">Fasih / Native · 100%</span>
+                  </div>
+                  <div class="meter-track">
+                    <span class="meter-fill" style="--bar-scale: 1;"></span>
+                  </div>
+                </div>
+
+                <div class="lang-meter-row">
+                  <div class="lang-meter-meta">
+                    <span class="lang-name" data-i18n="skills.langEn">Inggris</span>
+                    <span class="font-mono-data lang-level" data-i18n="skills.langEnLevel">Terbatas (Kerja) · 55%</span>
+                  </div>
+                  <div class="meter-track">
+                    <span class="meter-fill" style="--bar-scale: 0.55;"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="z-card soft-skills-strip">
+          <div class="soft-skills-header">
+            <h3 class="panel-heading panel-heading--compact">
+              <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span data-i18n="skills.g4Title">Soft Skills</span>
+            </h3>
+          </div>
+          <ul class="soft-skills-cells">
+            <li data-i18n="skills.g4i1">Komunikasi</li>
+            <li data-i18n="skills.g4i2">Kerja Tim</li>
+            <li data-i18n="skills.g4i3">Koordinasi Lapangan</li>
+            <li data-i18n="skills.g4i4">Dokumentasi Teknis</li>
+            <li data-i18n="skills.g4i5">Adaptabilitas Tinggi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROYEK TERBARU (4 / 8 Catalog + Live Inspector) -->
+    <section id="proyek" class="console-section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-heading">
+            <svg class="icon-16 section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            <span data-i18n="projects.title">Proyek Terbaru</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">Katalog aplikasi web, API gateway, otomasi alur kerja, dan infrastruktur virtual.</p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="search-field-wrap">
+            <svg class="icon-14 search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="projectSearchInput" class="z-input search-input" placeholder="Filter nama proyek atau stack..." aria-label="Filter proyek">
+          </div>
+
+          <div class="segmented-group" role="group" aria-label="Filter kategori proyek" id="projectFilterGroup">
+            <button type="button" class="seg-btn is-active" data-project-filter="all" data-i18n="projects.filterAll">Semua (7)</button>
+            <button type="button" class="seg-btn" data-project-filter="web" data-i18n="projects.filterWeb">Web &amp; API (5)</button>
+            <button type="button" class="seg-btn" data-project-filter="infra" data-i18n="projects.filterInfra">Automation &amp; Infra (2)</button>
+          </div>
+        </div>
+
+        <div class="bento-grid bento-4-8">
+          <div class="z-card project-catalog col-span-4" role="listbox" aria-label="Daftar Proyek" id="projectCatalog">
+            <!-- Populated & updated interactively by script.js -->
+          </div>
+
+          <div class="z-card project-inspector col-span-8" id="projectInspector">
+            <div class="inspector-head">
+              <div class="inspector-title-wrap">
+                <div class="inspector-title-line">
+                  <h3 class="inspector-title" id="inspectorTitle">WAM by NPMA</h3>
+                  <span class="status-pill status-pill--online" id="inspectorStatus">LIVE</span>
+                </div>
+                <div class="inspector-url-row">
+                  <span class="font-mono-data inspector-url" id="inspectorUrl">https://wam.npma.my.id/</span>
+                  <button type="button" class="icon-copy-btn" id="inspectorCopyUrlBtn" aria-label="Salin URL proyek">
+                    <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="inspector-actions">
+                <a href="https://wam.npma.my.id/" target="_blank" rel="noopener noreferrer" class="z-btn-primary inspector-live-btn" id="inspectorLiveBtn">
+                  <span data-i18n="projects.liveBtn">Buka Live Web</span>
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/NPMA7/wam_npma" target="_blank" rel="noopener noreferrer" class="z-btn-secondary inspector-repo-btn" id="inspectorRepoBtn">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                  </svg>
+                  <span>GitHub</span>
+                  <svg class="icon-14 z-arrow-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+                <button type="button" class="z-btn-secondary inspector-zoom-btn" id="inspectorZoomBtn" data-i18n="projects.zoomBtn">Perbesar Gambar</button>
+              </div>
+            </div>
+
+            <div class="z-input inspector-preview-frame">
+              <img src="assets/projects/wam.png" alt="Pratinjau antarmuka proyek WAM by NPMA" id="inspectorImg" class="inspector-img">
+            </div>
+
+            <div class="inspector-footer">
+              <p class="inspector-desc" id="inspectorDesc">
+                Gateway bot WhatsApp multi-perangkat terpadu melalui QR atau Pairing Code yang dilengkapi Store Manager, JPM Broadcast, AI Chatbot, konverter stiker media, dan REST API.
+              </p>
+              <div class="chip-row" id="inspectorStack">
+                <span class="mono-chip font-mono-data">React</span>
+                <span class="mono-chip font-mono-data">TypeScript</span>
+                <span class="mono-chip font-mono-data">TailwindCSS</span>
+                <span class="mono-chip font-mono-data">Node.js</span>
+                <span class="mono-chip font-mono-data">WhatsApp API</span>
+                <span class="mono-chip font-mono-data">REST API</span>
+                <span class="mono-chip font-mono-data">Docker</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KONTAK (4 / 8 Split Console Directory) -->
+    <section id="kontak" class="console-section console-section--last">
+      <div class="container">
+        <div class="section-bar">
+          <h2 class="section-heading">
+            <svg class="icon-16 section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span data-i18n="contact.title">Mari Terhubung</span>
+          </h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">Tertarik berkolaborasi atau butuh dukungan teknis? Hubungi lewat kanal berikut.</p>
+        </div>
+
+        <div class="z-card contact-console-card">
+          <div class="contact-intro-col">
+            <span class="status-pill status-pill--online" data-i18n="contact.availBadge">Siap Membantu</span>
+            <p class="contact-intro-copy" data-i18n="contact.lead">
+              Terbuka untuk kolaborasi pengembangan web, integrasi otomasi alur kerja, maupun dukungan operasional jaringan dan infrastruktur.
+            </p>
+            <p class="font-mono-data contact-loc">Bandung, Jawa Barat · WIB</p>
+          </div>
+
+          <div class="contact-directory-col">
+            <div class="directory-row">
+              <div class="directory-info">
+                <span class="directory-label" data-i18n="label.email">Email</span>
+                <a href="mailto:pashamalik9371@gmail.com" class="font-mono-data directory-value">pashamalik9371@gmail.com</a>
+              </div>
+              <div class="directory-btn-group">
+                <a href="mailto:pashamalik9371@gmail.com" class="z-btn-primary" data-i18n="contact.mailBtn">Kirim Email</a>
+                <button type="button" class="z-btn-secondary directory-action-btn" data-copy="pashamalik9371@gmail.com" data-copy-label="Email" data-i18n="btn.copy">Salin</button>
+              </div>
+            </div>
+
+            <div class="directory-row">
+              <div class="directory-info">
+                <span class="directory-label" data-i18n="label.phone">Telepon</span>
+                <a href="tel:+6288222810681" class="font-mono-data directory-value">+62 882-2281-0681</a>
+              </div>
+              <button type="button" class="z-btn-secondary directory-action-btn" data-copy="+6288222810681" data-copy-label="Nomor telepon" data-i18n="btn.copy">Salin</button>
+            </div>
+
+            <a href="https://www.linkedin.com/in/npma/" target="_blank" rel="noopener noreferrer" class="directory-row directory-row--link">
+              <div class="directory-info">
+                <span class="directory-label">LinkedIn</span>
+                <span class="font-mono-data directory-value">linkedin.com/in/npma</span>
+              </div>
+              <span class="z-btn-secondary directory-action-btn">
+                <span data-i18n="btn.open">Buka</span>
+                <svg class="icon-14 z-arrow-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </span>
+            </a>
+
+            <a href="https://github.com/NPMA7" target="_blank" rel="noopener noreferrer" class="directory-row directory-row--link">
+              <div class="directory-info">
+                <span class="directory-label">GitHub</span>
+                <span class="font-mono-data directory-value">github.com/NPMA7</span>
+              </div>
+              <span class="z-btn-secondary directory-action-btn">
+                <span data-i18n="btn.open">Buka</span>
+                <svg class="icon-14 z-arrow-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer brutal-box">
-    <p>© <span id="year"></span> N. Pasha Malik Alma — Portofolio</p>
+  <footer class="console-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="font-display footer-wordmark">NPMA</span>
+        <span class="footer-copy">© <span id="year"></span> N. Pasha Malik Alma</span>
+      </div>
+      <p class="font-mono-data footer-meta" data-i18n="footer.meta">Obsidian Precision Console · Bandung, ID</p>
+    </div>
   </footer>
+
+  <!-- Speed-Dial Floating Dock -->
+  <div class="speed-dial" id="speedDial">
+    <div class="speed-dial-menu z-card" id="speedDialMenu" hidden>
+      <button type="button" class="speed-dial-item" id="sdCopyEmail">
+        <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span data-i18n="sd.copyEmail">Salin Email</span>
+      </button>
+      <a href="https://www.linkedin.com/in/npma/" target="_blank" rel="noopener noreferrer" class="speed-dial-item">
+        <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7M7 7h10v10"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+      <button type="button" class="speed-dial-item" id="sdThemeBtn">
+        <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>
+        </svg>
+        <span data-i18n="sd.toggleTheme">Ganti Tema</span>
+      </button>
+      <button type="button" class="speed-dial-item" id="sdScrollTop">
+        <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"/>
+        </svg>
+        <span data-i18n="sd.top">Ke Atas</span>
+      </button>
+    </div>
+
+    <button type="button" class="z-btn-primary speed-dial-fab" id="speedDialFab" aria-expanded="false" aria-controls="speedDialMenu" aria-label="Menu pintasan cepat">
+      <svg class="icon-16 speed-dial-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M5 12h14"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Custom Media Lightbox Modal (No Native Dialogs) -->
+  <div class="media-modal" id="mediaModal" hidden aria-hidden="true">
+    <div class="media-modal-backdrop" data-modal-close></div>
+    <div class="z-card media-modal-panel" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle">
+      <div class="media-modal-head">
+        <div class="media-modal-title-group">
+          <h3 id="mediaModalTitle" class="media-modal-title">WAM by NPMA</h3>
+        </div>
+        <button type="button" class="z-btn-secondary media-modal-close" id="mediaModalClose" aria-label="Tutup pratinjau">
+          <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="z-input media-modal-img-wrap">
+        <img src="assets/projects/wam.png" alt="Pratinjau media portofolio" id="mediaModalImg" class="media-modal-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Region (top-right z-50) -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 
   <script src="script.js"></script>
 </body>
